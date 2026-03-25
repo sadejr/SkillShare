@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from 'mongoose'
 
 const listingSchema = mongoose.Schema(
   {
@@ -37,6 +37,8 @@ const listingSchema = mongoose.Schema(
   {
     timestamps: true,
   }
-);
+)
 
-module.exports = mongoose.model('Listing', listingSchema);
+const Listing = mongoose.model('Listing', listingSchema)
+
+export default Listing
