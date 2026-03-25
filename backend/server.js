@@ -1,20 +1,37 @@
-const express = require('express');
-const dotenv = require('dotenv');
-const colors = require('colors');
-const connectDB = require('./config/db');
+import express from 'express'
+import dotenv from 'dotenv'
+import colors from 'colors'
+import connectDB from './config/db.js'
+import userRoutes from './routes/userRoutes.js'
 
-dotenv.config();
+dotenv.config()
 
-connectDB();
+connectDB()
 
-const app = express();
+const app = express()
 
-const PORT = process.env.PORT || 5000;
+app.use(express.json())
+
+const PORT = process.env.PORT || 5000
 
 app.get('/', (req, res) => {
-  res.json({ message: 'API running' });
-});
+  res.json({ message: 'API running' })
+})
+
+app.use('/api/users', userRoutes)
+
+// Error Handler
+const errorHandler = (err, req, res, next) => {
+  const statusCode = res.statusCode ? res.statusCode : 500
+  res.status(statusCode)
+  res.json({
+    message: err.message,
+    stack: process.env.NODE_ENV === 'production' ? null : err.stack,
+  })
+}
+
+app.use(errorHandler)
 
 app.listen(PORT, () => {
-  console.log(`Server running in ${process.env.NODE_ENV} mode on port ${PORT}`.yellow.bold);
-});
+  console.log(`Server running in ${process.env.NODE_ENV} mode on port ${PORT}`.yellow.bold)
+})
