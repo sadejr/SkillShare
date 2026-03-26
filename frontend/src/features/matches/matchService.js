@@ -22,5 +22,10 @@ const updateMatch = async ({ id, status }) => {
   return response.data
 }
 
-const matchService = { getMatches, createMatch, updateMatch }
+const completeMatch = async (id) => {
+  const response = await axios.put(`${API_URL}/${id}/complete`, {}, getConfig())
+  return response.data
+}
+
+const matchService = { getMatches, createMatch, updateMatch, completeMatch }
 export default matchService

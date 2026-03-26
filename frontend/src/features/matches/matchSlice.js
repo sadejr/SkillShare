@@ -36,6 +36,15 @@ export const updateMatch = createAsyncThunk('matches/update', async (data, thunk
   }
 })
 
+export const completeMatch = createAsyncThunk('matches/complete', async (id, thunkAPI) => {
+  try {
+    return await matchService.completeMatch(id)
+  } catch (error) {
+    const message = error.response?.data?.message || error.message || error.toString()
+    return thunkAPI.rejectWithValue(message)
+  }
+})
+
 export const matchSlice = createSlice({
   name: 'matches',
   initialState,
@@ -77,6 +86,14 @@ export const matchSlice = createSlice({
       .addCase(updateMatch.fulfilled, (state, action) => {
         const index = state.matches.findIndex((m) => m._id === action.payload._id)
         if (index !== -1) state.matches[index] = action.payload
+      })
+      .addCase(completeMatch.fulfilled, (state, action) => {
+        const index = state.matches.findIndex((m) => m._id === action.payload._id)
+        if (index !== -1) state.matches[index] = action.payload
+      })
+      .addCase(completeMatch.rejected, (state, action) => {
+        state.isError = true
+        state.message = action.payload
       })
   },
 })

@@ -20,7 +20,7 @@ function Header() {
         <Link to="/listings">Listings</Link>
         {user ? (
           <>
-            <span>{user.name}</span>
+            <Link to={`/profile/${user._id}`}>{user.name}</Link>
             <button onClick={onLogout}>Logout</button>
           </>
         ) : (

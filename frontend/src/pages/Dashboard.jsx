@@ -1,12 +1,19 @@
-import { useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { toast } from 'react-toastify'
 import { getMyListings, deleteListing, reset } from '../features/listings/listingSlice'
-import { getMatches, updateMatch, reset as matchReset } from '../features/matches/matchSlice'
+import {
+  getMatches,
+  updateMatch,
+  completeMatch,
+  reset as matchReset,
+} from '../features/matches/matchSlice'
+import ReviewForm from '../components/ReviewForm'
 import Spinner from '../components/Spinner'
 
 function Dashboard() {
+  const [reviewingMatchId, setReviewingMatchId] = useState(null)
   const navigate = useNavigate()
   const dispatch = useDispatch()
   const { user } = useSelector((state) => state.auth)
@@ -48,14 +55,22 @@ function Dashboard() {
     dispatch(updateMatch({ id, status }))
   }
 
+  const onCompleteMatch = (id) => {
+    if (window.confirm('Mark this swap as completed?')) {
+      dispatch(completeMatch(id))
+    }
+  }
+
   if (listLoading || matchLoading) return <Spinner />
 
   const incomingRequests = matches.filter(
     (m) => m.owner && m.owner._id === user?._id && m.status === 'pending'
   )
   const outgoingRequests = matches.filter(
-    (m) => m.requester && m.requester._id === user?._id
+    (m) => m.requester && m.requester._id === user?._id && m.status === 'pending'
   )
+  const acceptedMatches = matches.filter((m) => m.status === 'accepted')
+  const completedMatches = matches.filter((m) => m.status === 'completed')
 
   return (
     <div>
@@ -106,9 +121,9 @@ function Dashboard() {
       </section>
 
       <section>
-        <h2>My Swap Requests</h2>
+        <h2>My Pending Requests</h2>
         {outgoingRequests.length === 0 ? (
-          <p>You haven't sent any requests.</p>
+          <p>You haven't sent any pending requests.</p>
         ) : (
           outgoingRequests.map((match) => (
             <div key={match._id}>
@@ -116,6 +131,51 @@ function Dashboard() {
                 <em>{match.listing?.skillOffered}</em> (by {match.owner?.name}) —{' '}
                 Status: <strong>{match.status}</strong>
               </p>
+            </div>
+          ))
+        )}
+      </section>
+
+      <section>
+        <h2>Active Swaps</h2>
+        {acceptedMatches.length === 0 ? (
+          <p>No active swaps.</p>
+        ) : (
+          acceptedMatches.map((match) => (
+            <div key={match._id}>
+              <p>
+                <em>{match.listing?.skillOffered}</em> — with{' '}
+                <strong>
+                  {match.owner?._id === user?._id ? match.requester?.name : match.owner?.name}
+                </strong>
+              </p>
+              <button onClick={() => onCompleteMatch(match._id)}>Mark as Completed</button>
+            </div>
+          ))
+        )}
+      </section>
+
+      <section>
+        <h2>Completed Swaps</h2>
+        {completedMatches.length === 0 ? (
+          <p>No completed swaps yet.</p>
+        ) : (
+          completedMatches.map((match) => (
+            <div key={match._id}>
+              <p>
+                <em>{match.listing?.skillOffered}</em> — with{' '}
+                <strong>
+                  {match.owner?._id === user?._id ? match.requester?.name : match.owner?.name}
+                </strong>
+              </p>
+              {reviewingMatchId === match._id ? (
+                <ReviewForm
+                  matchId={match._id}
+                  onSuccess={() => setReviewingMatchId(null)}
+                />
+              ) : (
+                <button onClick={() => setReviewingMatchId(match._id)}>Leave Review</button>
+              )}
             </div>
           ))
         )}

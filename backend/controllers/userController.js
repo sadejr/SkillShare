@@ -85,4 +85,20 @@ const getMe = asyncHandler(async (req, res) => {
   res.status(200).json(user)
 })
 
-export { registerUser, loginUser, getMe }
+// @desc    Get public user profile by ID
+// @route   GET /api/users/:id
+// @access  Public
+const getUserById = asyncHandler(async (req, res) => {
+  const user = await User.findById(req.params.id).select(
+    'name bio skillsOffered skillsWanted rating reviewCount'
+  )
+
+  if (!user) {
+    res.status(404)
+    throw new Error('User not found')
+  }
+
+  res.json(user)
+})
+
+export { registerUser, loginUser, getMe, getUserById }
