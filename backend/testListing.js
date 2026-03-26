@@ -1,8 +1,8 @@
-const mongoose = require('mongoose');
-const dotenv = require('dotenv');
-dotenv.config({ path: '../.env' });
-const connectDB = require('./config/db');
-const Listing = require('./models/listingModel');
+import mongoose from 'mongoose'
+import dotenv from 'dotenv'
+dotenv.config()
+import connectDB from './config/db.js'
+import Listing from './models/listingModel.js'
 
 const testListing = async () => {
   await connectDB();

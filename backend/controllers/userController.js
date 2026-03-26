@@ -76,6 +76,11 @@ const getMe = asyncHandler(async (req, res) => {
     id: req.user._id,
     name: req.user.name,
     email: req.user.email,
+    bio: req.user.bio,
+    skillsOffered: req.user.skillsOffered,
+    skillsWanted: req.user.skillsWanted,
+    rating: req.user.rating,
+    reviewCount: req.user.reviewCount,
   }
   res.status(200).json(user)
 })

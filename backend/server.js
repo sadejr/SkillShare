@@ -4,6 +4,8 @@ import colors from 'colors'
 import connectDB from './config/db.js'
 import userRoutes from './routes/userRoutes.js'
 import listingRoutes from './routes/listingRoutes.js'
+import matchRoutes from './routes/matchRoutes.js'
+import reviewRoutes from './routes/reviewRoutes.js'
 
 dotenv.config()
 
@@ -21,6 +23,14 @@ app.get('/', (req, res) => {
 
 app.use('/api/users', userRoutes)
 app.use('/api/listings', listingRoutes)
+app.use('/api/matches', matchRoutes)
+app.use('/api/reviews', reviewRoutes)
+
+// 404 Handler
+app.use((req, res, next) => {
+  res.status(404)
+  next(new Error(`Not found - ${req.originalUrl}`))
+})
 
 // Error Handler
 const errorHandler = (err, req, res, next) => {

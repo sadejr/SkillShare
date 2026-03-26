@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from 'mongoose'
 
 const matchSchema = mongoose.Schema(
   {
@@ -30,6 +30,6 @@ const matchSchema = mongoose.Schema(
   {
     timestamps: true,
   }
-);
+)
 
-module.exports = mongoose.model('Match', matchSchema);
+export default mongoose.model('Match', matchSchema)
