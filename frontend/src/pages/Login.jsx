@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { useSelector, useDispatch } from 'react-redux'
 import { toast } from 'react-toastify'
 import { login, reset } from '../features/auth/authSlice'
@@ -14,6 +14,7 @@ function Login() {
   const { email, password } = formData
 
   const navigate = useNavigate()
+  const location = useLocation()
   const dispatch = useDispatch()
 
   const { user, isLoading, isError, message } = useSelector(
@@ -26,7 +27,7 @@ function Login() {
     }
 
     if (user) {
-      navigate('/dashboard')
+      navigate(location.state?.from || '/dashboard')
     }
 
     dispatch(reset())
@@ -49,10 +50,10 @@ function Login() {
   }
 
   return (
-    <div>
+    <div className="form-card">
       <h1>Login</h1>
       <form onSubmit={onSubmit}>
-        <div>
+        <div className="form-group">
           <label htmlFor="email">Email</label>
           <input
             type="email"
@@ -64,7 +65,7 @@ function Login() {
             required
           />
         </div>
-        <div>
+        <div className="form-group">
           <label htmlFor="password">Password</label>
           <input
             type="password"
@@ -76,7 +77,7 @@ function Login() {
             required
           />
         </div>
-        <button type="submit">Login</button>
+        <button type="submit" className="btn btn-primary">Login</button>
       </form>
     </div>
   )

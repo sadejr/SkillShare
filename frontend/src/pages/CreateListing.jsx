@@ -13,6 +13,7 @@ function CreateListing() {
     category: '',
     experienceLevel: 'beginner',
   })
+  const [submitted, setSubmitted] = useState(false)
 
   const { skillOffered, skillWanted, description, category, experienceLevel } = formData
 
@@ -22,9 +23,9 @@ function CreateListing() {
 
   useEffect(() => {
     if (isError) toast.error(message)
-    if (isSuccess) navigate('/listings')
+    if (isSuccess && submitted) navigate('/listings')
     return () => dispatch(reset())
-  }, [isError, isSuccess, message, navigate, dispatch])
+  }, [isError, isSuccess, submitted, message, navigate, dispatch])
 
   const onChange = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }))
@@ -32,16 +33,17 @@ function CreateListing() {
 
   const onSubmit = (e) => {
     e.preventDefault()
+    setSubmitted(true)
     dispatch(createListing(formData))
   }
 
   if (isLoading) return <Spinner />
 
   return (
-    <div>
+    <div className="form-card form-wide">
       <h1>Create Listing</h1>
       <form onSubmit={onSubmit}>
-        <div>
+        <div className="form-group">
           <label htmlFor="skillOffered">Skill Offered</label>
           <input
             type="text"
@@ -53,7 +55,7 @@ function CreateListing() {
             required
           />
         </div>
-        <div>
+        <div className="form-group">
           <label htmlFor="skillWanted">Skill Wanted</label>
           <input
             type="text"
@@ -65,7 +67,7 @@ function CreateListing() {
             required
           />
         </div>
-        <div>
+        <div className="form-group">
           <label htmlFor="description">Description</label>
           <textarea
             id="description"
@@ -76,7 +78,7 @@ function CreateListing() {
             required
           />
         </div>
-        <div>
+        <div className="form-group">
           <label htmlFor="category">Category</label>
           <input
             type="text"
@@ -88,7 +90,7 @@ function CreateListing() {
             required
           />
         </div>
-        <div>
+        <div className="form-group">
           <label htmlFor="experienceLevel">Experience Level</label>
           <select
             id="experienceLevel"
@@ -101,7 +103,9 @@ function CreateListing() {
             <option value="advanced">Advanced</option>
           </select>
         </div>
-        <button type="submit">Create Listing</button>
+        <button type="submit" className="btn btn-primary" disabled={isLoading || submitted}>
+          {isLoading ? 'Creating...' : 'Create Listing'}
+        </button>
       </form>
     </div>
   )

@@ -45,23 +45,53 @@ function ListingDetail() {
   const isOwner = user && listing.user && user._id === listing.user._id
 
   return (
-    <div>
+    <div className="detail-card">
       <h1>{listing.skillOffered}</h1>
-      <p>Wants to learn: <strong>{listing.skillWanted}</strong></p>
-      <p>{listing.description}</p>
-      <p>Category: {listing.category}</p>
-      <p>Level: {listing.experienceLevel}</p>
-      <p>Status: {listing.status}</p>
-      {listing.user && <p>Posted by: {listing.user.name}</p>}
-      {isOwner ? (
-        <p><em>This is your listing.</em></p>
-      ) : (
-        listing.status === 'open' && (
-          <button onClick={onRequestSwap} disabled={matchLoading}>
-            {matchLoading ? 'Sending...' : 'Request Swap'}
-          </button>
-        )
+
+      <div className="detail-row">
+        <span className="detail-label">Wants to learn</span>
+        <strong>{listing.skillWanted}</strong>
+      </div>
+      <div className="detail-row">
+        <span className="detail-label">Category</span>
+        <span className="badge badge-gray">{listing.category}</span>
+      </div>
+      <div className="detail-row">
+        <span className="detail-label">Level</span>
+        <span className="badge">{listing.experienceLevel}</span>
+      </div>
+      <div className="detail-row">
+        <span className="detail-label">Status</span>
+        <span className={`badge ${listing.status === 'open' ? 'badge-success' : 'badge-gray'}`}>
+          {listing.status}
+        </span>
+      </div>
+      {listing.user && (
+        <div className="detail-row">
+          <span className="detail-label">Posted by</span>
+          <span>{listing.user.name}</span>
+        </div>
       )}
+
+      {listing.description && (
+        <div className="description-block">{listing.description}</div>
+      )}
+
+      <div className="detail-actions">
+        {isOwner ? (
+          <p className="text-muted"><em>This is your listing.</em></p>
+        ) : (
+          listing.status === 'open' && (
+            <button
+              className="btn btn-primary"
+              onClick={onRequestSwap}
+              disabled={matchLoading}
+            >
+              {matchLoading ? 'Sending...' : 'Request Swap'}
+            </button>
+          )
+        )}
+      </div>
     </div>
   )
 }

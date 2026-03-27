@@ -33,8 +33,8 @@ function ReviewForm({ matchId, onSuccess }) {
   }
 
   return (
-    <form onSubmit={onSubmit}>
-      <div>
+    <form className="review-form" onSubmit={onSubmit}>
+      <div className="form-group">
         <label htmlFor={`rating-${matchId}`}>Rating</label>
         <select
           id={`rating-${matchId}`}
@@ -49,7 +49,7 @@ function ReviewForm({ matchId, onSuccess }) {
           <option value={1}>1 — Poor</option>
         </select>
       </div>
-      <div>
+      <div className="form-group">
         <label htmlFor={`comment-${matchId}`}>Comment</label>
         <textarea
           id={`comment-${matchId}`}
@@ -59,7 +59,7 @@ function ReviewForm({ matchId, onSuccess }) {
           placeholder="Share your experience..."
         />
       </div>
-      <button type="submit" disabled={isLoading}>
+      <button type="submit" className="btn btn-primary" disabled={isLoading}>
         {isLoading ? 'Submitting...' : 'Submit Review'}
       </button>
     </form>

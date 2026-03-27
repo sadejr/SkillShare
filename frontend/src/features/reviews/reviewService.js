@@ -17,5 +17,10 @@ const getUserReviews = async (userId) => {
   return response.data
 }
 
-const reviewService = { createReview, getUserReviews }
+const getMyReviews = async () => {
+  const response = await axios.get(`${API_URL}/mine`, getConfig())
+  return response.data
+}
+
+const reviewService = { createReview, getUserReviews, getMyReviews }
 export default reviewService

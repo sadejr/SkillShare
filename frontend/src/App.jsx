@@ -23,10 +23,10 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/listings" element={<Listings />} />
+          <Route path="/listings/create" element={<PrivateRoute><CreateListing /></PrivateRoute>} />
           <Route path="/listings/:id" element={<ListingDetail />} />
           <Route path="/profile/:id" element={<Profile />} />
           <Route path="/dashboard" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
-          <Route path="/listings/create" element={<PrivateRoute><CreateListing /></PrivateRoute>} />
         </Routes>
       </main>
       <Footer />

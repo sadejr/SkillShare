@@ -6,6 +6,7 @@ import userRoutes from './routes/userRoutes.js'
 import listingRoutes from './routes/listingRoutes.js'
 import matchRoutes from './routes/matchRoutes.js'
 import reviewRoutes from './routes/reviewRoutes.js'
+import messageRoutes from './routes/messageRoutes.js'
 
 dotenv.config()
 
@@ -14,6 +15,7 @@ connectDB()
 const app = express()
 
 app.use(express.json())
+
 
 const PORT = process.env.PORT || 5000
 
@@ -25,6 +27,7 @@ app.use('/api/users', userRoutes)
 app.use('/api/listings', listingRoutes)
 app.use('/api/matches', matchRoutes)
 app.use('/api/reviews', reviewRoutes)
+app.use('/api/messages', messageRoutes)
 
 // 404 Handler
 app.use((req, res, next) => {

@@ -14,6 +14,34 @@ const registerUser = asyncHandler(async (req, res) => {
     throw new Error('Please add all fields')
   }
 
+  if (name.trim().length < 4) {
+    res.status(400)
+    throw new Error('Name must be at least 4 characters')
+  }
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+  if (!emailRegex.test(email)) {
+    res.status(400)
+    throw new Error('Invalid email address')
+  }
+
+  if (password.length < 8) {
+    res.status(400)
+    throw new Error('Password must be at least 8 characters')
+  }
+  if (!/[A-Z]/.test(password)) {
+    res.status(400)
+    throw new Error('Password must contain at least one uppercase letter')
+  }
+  if (!/[0-9]/.test(password)) {
+    res.status(400)
+    throw new Error('Password must contain at least one number')
+  }
+  if (!/[^A-Za-z0-9]/.test(password)) {
+    res.status(400)
+    throw new Error('Password must contain at least one special character')
+  }
+
   // Check if user exists
   const userExists = await User.findOne({ email })
 

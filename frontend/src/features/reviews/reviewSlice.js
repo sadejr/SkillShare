@@ -3,6 +3,7 @@ import reviewService from './reviewService'
 
 const initialState = {
   reviews: [],
+  myReviews: [],
   isLoading: false,
   isError: false,
   isSuccess: false,
@@ -21,6 +22,15 @@ export const createReview = createAsyncThunk('reviews/create', async (reviewData
 export const getUserReviews = createAsyncThunk('reviews/getByUser', async (userId, thunkAPI) => {
   try {
     return await reviewService.getUserReviews(userId)
+  } catch (error) {
+    const message = error.response?.data?.message || error.message || error.toString()
+    return thunkAPI.rejectWithValue(message)
+  }
+})
+
+export const getMyReviews = createAsyncThunk('reviews/getMine', async (_, thunkAPI) => {
+  try {
+    return await reviewService.getMyReviews()
   } catch (error) {
     const message = error.response?.data?.message || error.message || error.toString()
     return thunkAPI.rejectWithValue(message)
@@ -64,6 +74,9 @@ export const reviewSlice = createSlice({
         state.isLoading = false
         state.isError = true
         state.message = action.payload
+      })
+      .addCase(getMyReviews.fulfilled, (state, action) => {
+        state.myReviews = action.payload
       })
   },
 })

@@ -29,57 +29,73 @@ function Profile() {
   }, [id])
 
   if (loading) return <Spinner />
-  if (error) return <p>{error}</p>
+  if (error) return <p className="text-muted">{error}</p>
 
   return (
-    <div>
-      <h1>{profileUser.name}</h1>
-      {profileUser.bio && <p>{profileUser.bio}</p>}
-      <p>
-        Rating:{' '}
-        {profileUser.reviewCount > 0
-          ? `${profileUser.rating} / 5 (${profileUser.reviewCount} review${profileUser.reviewCount !== 1 ? 's' : ''})`
-          : 'No reviews yet'}
-      </p>
-
-      {profileUser.skillsOffered?.length > 0 && (
-        <div>
-          <h3>Skills Offered</h3>
-          <ul>
-            {profileUser.skillsOffered.map((skill, i) => (
-              <li key={i}>{skill}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {profileUser.skillsWanted?.length > 0 && (
-        <div>
-          <h3>Skills Wanted</h3>
-          <ul>
-            {profileUser.skillsWanted.map((skill, i) => (
-              <li key={i}>{skill}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      <h2>Reviews ({reviews.length})</h2>
-      {reviews.length === 0 ? (
-        <p>No reviews yet.</p>
-      ) : (
-        reviews.map((review) => (
-          <div key={review._id}>
-            <div>
-              <strong>{review.reviewer?.name}</strong>
-              {' — '}
-              {'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}
-            </div>
-            {review.comment && <p>{review.comment}</p>}
-            <small>{new Date(review.createdAt).toLocaleDateString()}</small>
+    <div className="profile-layout">
+      <div className="profile-header">
+        <h1 className="profile-name">{profileUser.name}</h1>
+        {profileUser.bio && <p className="profile-bio">{profileUser.bio}</p>}
+        {profileUser.reviewCount > 0 ? (
+          <div className="profile-rating">
+            <span className="stars">{'★'.repeat(Math.round(profileUser.rating))}{'☆'.repeat(5 - Math.round(profileUser.rating))}</span>
+            <span>
+              {profileUser.rating.toFixed(1)} / 5 &mdash; {profileUser.reviewCount} review{profileUser.reviewCount !== 1 ? 's' : ''}
+            </span>
           </div>
-        ))
+        ) : (
+          <p className="text-muted mt-1">No reviews yet</p>
+        )}
+      </div>
+
+      {(profileUser.skillsOffered?.length > 0 || profileUser.skillsWanted?.length > 0) && (
+        <div className="skills-panel">
+          {profileUser.skillsOffered?.length > 0 && (
+            <div>
+              <h3>Skills Offered</h3>
+              <ul className="skills-list">
+                {profileUser.skillsOffered.map((skill, i) => (
+                  <li key={i} className="badge">{skill}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {profileUser.skillsWanted?.length > 0 && (
+            <div>
+              <h3>Skills Wanted</h3>
+              <ul className="skills-list">
+                {profileUser.skillsWanted.map((skill, i) => (
+                  <li key={i} className="badge badge-gray">{skill}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
       )}
+
+      <div className="reviews-section">
+        <h2>Reviews ({reviews.length})</h2>
+        {reviews.length === 0 ? (
+          <p className="empty-state">No reviews yet.</p>
+        ) : (
+          reviews.map((review) => (
+            <div className="review-card" key={review._id}>
+              <div className="review-header">
+                <strong>{review.reviewer?.name}</strong>
+                <span className="stars">
+                  {'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}
+                </span>
+              </div>
+              {review.comment && (
+                <p className="review-comment">{review.comment}</p>
+              )}
+              <p className="review-date">
+                {new Date(review.createdAt).toLocaleDateString()}
+              </p>
+            </div>
+          ))
+        )}
+      </div>
     </div>
   )
 }

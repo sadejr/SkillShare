@@ -39,8 +39,12 @@ function Listings() {
 
   return (
     <div>
-      <h1>Browse Listings</h1>
-      <form onSubmit={onFilter}>
+      <div className="page-header">
+        <h1>Browse Listings</h1>
+        <Link to="/listings/create" className="btn btn-primary">+ Create Listing</Link>
+      </div>
+
+      <form className="filter-bar" onSubmit={onFilter}>
         <input
           type="text"
           name="skill"
@@ -61,14 +65,16 @@ function Listings() {
           <option value="intermediate">Intermediate</option>
           <option value="advanced">Advanced</option>
         </select>
-        <button type="submit">Search</button>
-        <button type="button" onClick={onReset}>Reset</button>
+        <div className="filter-actions">
+          <button type="submit" className="btn btn-primary">Search</button>
+          <button type="button" className="btn btn-secondary" onClick={onReset}>Reset</button>
+        </div>
       </form>
-      <Link to="/listings/create">+ Create Listing</Link>
+
       {listings.length === 0 ? (
-        <p>No listings found.</p>
+        <p className="empty-state">No listings found.</p>
       ) : (
-        <div>
+        <div className="listings-grid">
           {listings.map((listing) => (
             <ListingCard key={listing._id} listing={listing} />
           ))}

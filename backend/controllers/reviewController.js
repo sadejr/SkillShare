@@ -84,4 +84,12 @@ const getUserReviews = asyncHandler(async (req, res) => {
   res.json(reviews)
 })
 
-export { createReview, getUserReviews }
+// @desc    Get reviews submitted by the current user
+// @route   GET /api/reviews/mine
+// @access  Private
+const getMyReviews = asyncHandler(async (req, res) => {
+  const reviews = await Review.find({ reviewer: req.user._id })
+  res.json(reviews)
+})
+
+export { createReview, getUserReviews, getMyReviews }
